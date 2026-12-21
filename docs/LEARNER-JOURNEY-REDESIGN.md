@@ -148,7 +148,7 @@ is planned. Existing useful behavior is not deleted to simplify screenshots.
   Other viewport checks, including 320px, are automated. Real-owner persistence
   is not verified end to end; learner efficacy remains unmeasured.
 - Guest preview: [localhost:4321](http://localhost:4321/) on the same Mac, using
-  `wrangler.e2e.jsonc` without database/auth bindings. See the
+  the `e2e` mode of `cloudflare.config.ts` without database/auth bindings. See the
   [manual preview checklist](PREVIEW-CHECKLIST.md). No real owner persistence is
   available in this preview; production is unchanged.
 - Release review: [PR #14](https://github.com/hmrdkn-labs/devops/pull/14), open,

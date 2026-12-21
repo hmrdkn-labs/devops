@@ -14,7 +14,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
   ],
   webServer: {
-    command: 'npm run build && wrangler dev --config wrangler.e2e.jsonc --port 4321',
+    command: 'npm run build -- --mode e2e && astro preview --host 127.0.0.1 --port 4321 --ignore-lock',
     url: 'http://127.0.0.1:4321/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

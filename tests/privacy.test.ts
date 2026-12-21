@@ -15,8 +15,9 @@ describe('public artifact privacy', () => {
   });
 
   it('does not publish live Cloudflare binding IDs or OAuth secrets', () => {
-    const wrangler = readFileSync('wrangler.jsonc', 'utf8');
-    expect(wrangler).not.toContain('database_id');
-    expect(wrangler).not.toMatch(/client_secret|BETTER_AUTH_SECRET/);
+    const config = readFileSync('cloudflare.config.ts', 'utf8');
+    const ids = config.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g) ?? [];
+    expect(ids).toEqual(['00000000-0000-4000-8000-000000000000']);
+    expect(config).not.toMatch(/secret\((?!\))/);
   });
 });

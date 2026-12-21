@@ -42,9 +42,9 @@ const content = JSON.parse(await readFile(path.join(root, 'public/content/v1/man
 const source = await hashTree([
   '.dev.vars.example', '.github', '.openai', 'CONTEXT.md', 'CONTRIBUTING.md',
   'LICENSE', 'LICENSE-CONTENT.md', 'NOTICE.md', 'README.md', 'SECURITY.md',
-  'astro.config.ts', 'content', 'db', 'docs', 'drizzle', 'drizzle.config.ts',
+  'astro.config.ts', 'cloudflare.config.ts', 'content', 'db', 'docs', 'drizzle', 'drizzle.config.ts',
   'package-lock.json', 'package.json', 'playwright.config.ts', 'src', 'tests',
-  'tools', 'tsconfig.json', 'vitest.config.ts', 'wrangler.e2e.jsonc', 'wrangler.jsonc',
+  'tools', 'tsconfig.json', 'vitest.config.ts',
 ]);
 const migrations = (await readdir(path.join(root, 'drizzle')))
   .filter((name) => name.endsWith('.sql'))

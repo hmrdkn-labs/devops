@@ -5,7 +5,7 @@ Mac that runs the preview. This is a local guest preview, not a public preview
 or a mobile-phone link. Use browser responsive mode for 390px and 320px checks.
 Try both light and dark themes.
 
-The preview uses `wrangler.e2e.jsonc` with no database or auth binding. Guest
+The preview uses the `e2e` mode of `cloudflare.config.ts` with no database or auth binding. Guest
 answers stay in memory on the current page. Real owner sign-in, saved history,
 private notes, and persistence cannot be verified here. Automated owner checks
 use API mocks. Production remains unchanged.
@@ -42,7 +42,7 @@ To rebuild and restart from the repository directory after stopping the existing
 preview process:
 
 ```sh
-npm run build && npx wrangler dev --config wrangler.e2e.jsonc --port 4321
+npm run build -- --mode e2e && npx astro preview --host 127.0.0.1 --port 4321
 ```
 
 Manual inspection confirmed the 390px dark Resources wrong-answer verdict fully

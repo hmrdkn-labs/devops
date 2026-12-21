@@ -63,6 +63,6 @@ jobs:
       - name: Reject production deployment capabilities
         run: |
           test ! -e .github/workflows/deploy.yml
-          ! grep --line-number -E 'database_id|client_secret' wrangler.jsonc
-          deployment_pattern='wrangler de''ploy|cloudflare/wrangler-''action'
+          ! grep --line-number -E 'database_id|client_secret' cloudflare.config.ts
+          deployment_pattern='wrangler de''ploy|cf de''ploy|cloudflare/wrangler-''action'
           ! grep -R --line-number -E "$deployment_pattern" .github/workflows
