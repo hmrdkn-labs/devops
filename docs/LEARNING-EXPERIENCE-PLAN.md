@@ -54,7 +54,7 @@ Improve the existing portable curriculum and Astro/Solid workspace without an ar
 
 ## Verification
 
-Focused Playwright journeys first. Final gate: `npm run check`, `npm run build`, `npm run revision:check`, full Playwright matrix, and manual inspection of changed initial/matching/feedback/reference/notes/error/completion states. Build precedes revision checking because revision checking reads the regenerated manifest. Screenshots are inspection evidence, not golden assertions. Guest server uses unbound `wrangler.e2e.jsonc`; owner journeys mock APIs. Rebuild the shared server after product edits to avoid stale dist. Record actual results and limitations in PROJECT_STATUS.md.
+Focused Playwright journeys first. Final gate: `npm run check`, `npm run build`, `npm run revision:check`, full Playwright matrix, and manual inspection of changed initial/matching/feedback/reference/notes/error/completion states. Build precedes revision checking because revision checking reads the regenerated manifest. Screenshots are inspection evidence, not golden assertions. Guest server uses the unbound `e2e` mode of `cloudflare.config.ts`; owner journeys mock APIs. Rebuild the shared server after product edits to avoid stale dist. Record actual results and limitations in PROJECT_STATUS.md.
 
 ## Findings and priorities
 

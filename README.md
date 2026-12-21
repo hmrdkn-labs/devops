@@ -112,7 +112,7 @@ remote resources or deploying.
 ```bash
 npm ci
 cp .dev.vars.example .dev.vars
-npm run build && npx wrangler dev --config wrangler.e2e.jsonc --port 4321
+npm run build -- --mode e2e && npx astro preview --host 127.0.0.1 --port 4321
 ```
 
 The local URL is `http://localhost:4321`. This runs the built Worker, the same
@@ -135,6 +135,14 @@ vp run build
 ```
 
 The ordinary npm scripts above remain the supported fallback.
+
+## Deploy
+
+The production Worker is deployed by hand with the `cf` CLI, never from CI:
+`npx cf deploy --dry-run`, then `npm run deploy`. `cloudflare.config.ts` finds the D1
+database `hmrdkn-devops` by name and declares the four secrets (`BETTER_AUTH_SECRET`,
+`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `OWNER_IDENTITIES`) without values. The
+local D1 checks run with `npm run test:d1` (`cf d1 --local`).
 
 ## Validate and test
 

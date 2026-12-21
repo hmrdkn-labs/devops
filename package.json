@@ -28,12 +28,14 @@
     "test:e2e": "playwright test",
     "check": "npm run content:check && npm run typecheck && npm test && npm run test:d1",
     "ci": "npm run check && npm run build && npm run release:manifest",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.3",
+    "@astrojs/cloudflare": "15.0.0",
     "@astrojs/solid-js": "7.1.2",
-    "astro": "7.4.4",
+    "astro": "7.5.2",
     "better-auth": "^1.7.15",
     "drizzle-orm": "0.45.2",
     "fflate": "^0.8.3",
@@ -47,16 +49,17 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.0",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/workers-types": "^5.20261102.1",
     "@openai/sites-vite-plugin": "^0.2.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "26.6.6",
     "@types/sanitize-html": "^2.16.1",
+    "cf": "^1.2.0",
     "drizzle-kit": "0.31.10",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
     "vite-plus": "^1.4.0",
-    "vitest": "^5.0.5",
-    "wrangler": "4.156.1"
+    "vitest": "^5.0.5"
   }
 }
