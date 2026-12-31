@@ -34,8 +34,8 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",
-    "@astrojs/solid-js": "7.1.2",
-    "astro": "7.5.2",
+    "@astrojs/solid-js": "8.0.1",
+    "astro": "7.5.3",
     "better-auth": "^1.7.15",
     "drizzle-orm": "0.45.2",
     "fflate": "^0.8.3",
